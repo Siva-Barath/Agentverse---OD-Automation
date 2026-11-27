@@ -1,0 +1,110 @@
+{
+  "mode": "mock LLM; isolated SQLite; synthetic records; local Excel files",
+  "run_directory": "D:\\Agentverse\\reports\\validation\\e000b015",
+  "results": [
+    {
+      "id": "U01",
+      "name": "Policy boundary accepted",
+      "result": "PASS",
+      "detail": "75% attendance and four used ODs are eligible in mock mode."
+    },
+    {
+      "id": "U02",
+      "name": "Low attendance blocked",
+      "result": "PASS",
+      "detail": "74.9% is below the configured 75% minimum."
+    },
+    {
+      "id": "U03",
+      "name": "OD quota enforced",
+      "result": "PASS",
+      "detail": "Five used ODs block another request."
+    },
+    {
+      "id": "U04",
+      "name": "SHA-256 proof hash",
+      "result": "PASS",
+      "detail": "File hash matches the independent SHA-256 calculation."
+    },
+    {
+      "id": "I01",
+      "name": "Login",
+      "result": "PASS",
+      "detail": "Synthetic account receives a bearer token."
+    },
+    {
+      "id": "I02",
+      "name": "Incorrect password",
+      "result": "PASS",
+      "detail": "Invalid credentials return HTTP 401."
+    },
+    {
+      "id": "I03",
+      "name": "Submission and graph",
+      "result": "PASS",
+      "detail": "Synthetic PDF reaches the advisor queue with the mock LLM."
+    },
+    {
+      "id": "I04",
+      "name": "Student request ownership",
+      "result": "PASS",
+      "detail": "A student cannot read another student request list."
+    },
+    {
+      "id": "I05",
+      "name": "Normal approval sequence",
+      "result": "PASS",
+      "detail": "Advisor, coordinator and HOD calls complete in the intended order."
+    },
+    {
+      "id": "I06",
+      "name": "Attendance and QR outputs",
+      "result": "PASS",
+      "detail": "Final approval creates one local override and a signed pass."
+    },
+    {
+      "id": "U05",
+      "name": "Attendance idempotence",
+      "result": "PASS",
+      "detail": "Repeating the attendance agent does not increment the counter again."
+    },
+    {
+      "id": "U06",
+      "name": "Valid QR signature",
+      "result": "PASS",
+      "detail": "Freshly issued signed token verifies."
+    },
+    {
+      "id": "U07",
+      "name": "Modified QR signature",
+      "result": "PASS",
+      "detail": "Changing the token invalidates its signature."
+    },
+    {
+      "id": "I07",
+      "name": "Excel completion updates",
+      "result": "PASS",
+      "detail": "All four isolated workbooks contain the request marked Completed."
+    },
+    {
+      "id": "I08",
+      "name": "Approval notifications",
+      "result": "PASS",
+      "detail": "Three in-app notifications record approval progress."
+    },
+    {
+      "id": "I09",
+      "name": "Unsupported extension",
+      "result": "PASS",
+      "detail": "An .exe upload returns HTTP 400."
+    },
+    {
+      "id": "I10",
+      "name": "Audit events recorded",
+      "result": "PASS",
+      "detail": "Verification, policy, decisions, attendance and pass events are recorded."
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}
